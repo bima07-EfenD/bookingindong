@@ -10,11 +10,26 @@ class CheckRole
 {
     public function handle(Request $request, Closure $next, $role): Response
     {
-        if (!$request->user() || !$request->user()->hasRole($role)) {
-            if ($request->expectsJson()) {
-                return response()->json(['message' => 'Unauthorized action.'], 403);
+        // Cek apakah user sudah login
+        if (!$request->user()) {
+            return redirect()->route('login');
+        }
+
+        // Cek apakah user memiliki role yang sesuai
+        if (!$request->user()->hasRole($role)) {
+            // Redirect ke dashboard yang sesuai dengan role user
+            $user = $request->user();
+
+            if ($user->role && $user->role->name === 'admin') {
+                return redirect()->route('admin.dashboard')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
             }
-            abort(403, 'Unauthorized action.');
+
+            if ($user->role && $user->role->name === 'customer') {
+                return redirect()->route('customer.dashboard')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
+            }
+
+            // Jika tidak ada role yang cocok
+            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman tersebut.');
         }
 
         return $next($request);

@@ -10,11 +10,8 @@ use Illuminate\Http\Request;
 
 class HomepageController extends Controller
 {
-    public function __construct()
-    {
-        // Route yang bisa diakses tanpa login
-        $this->middleware('guest')->only(['index', 'about', 'contact', 'lapangan']);
-    }
+    // Homepage bisa diakses oleh semua orang (guest dan authenticated)
+    // Tidak perlu middleware guest
 
     public function index()
     {

@@ -2,7 +2,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <div class="flex h-screen bg-gray-100">
-        @include('layouts.pelanggan-sidebar')
+        @include('layouts.customer-navbar')
         
         <!-- Main Content -->
         <div class="flex-1 overflow-x-hidden overflow-y-auto">

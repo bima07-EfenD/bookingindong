@@ -55,7 +55,7 @@ Route::middleware(['auth'])->group(function () {
     // ===============================================
     // ROUTE ADMIN - Pengelolaan Fasilitas & Pemesanan
     // ===============================================
-    Route::middleware(['auth'])->prefix('admin')->group(function () {
+    Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
 
         // Management Kategori Fasilitas
@@ -112,7 +112,7 @@ Route::middleware(['auth'])->group(function () {
     // ===============================================
     // ROUTE PELANGGAN / PENYEWA - Booking Fasilitas
     // ===============================================
-    Route::middleware(['auth'])->prefix('customer')->group(function () {
+    Route::middleware(['auth', 'role:customer'])->prefix('customer')->group(function () {
         Route::get('/dashboard', [PelangganDashboardController::class, 'dashboard'])->name('customer.dashboard');
 
         // Daftar & Detail Fasilitas untuk Pelanggan
@@ -143,4 +143,4 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/test-midtrans', [PaymentController::class, 'testMidtrans'])->name('test.midtrans');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

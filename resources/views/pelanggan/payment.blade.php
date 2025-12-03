@@ -6,7 +6,7 @@
     </head>
 
     <div class="flex min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-        @include('layouts.pelanggan-sidebar')
+        @include('layouts.customer-navbar')
 
         <div class="flex-1 p-6 flex items-center justify-center">
             <div class="w-full max-w-md">

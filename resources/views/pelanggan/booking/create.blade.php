@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="flex">
-        @include('layouts.pelanggan-sidebar')
+        @include('layouts.customer-navbar')
 
         <div class="flex-1 p-8 bg-gray-100">
             <div class="max-w-2xl mx-auto">

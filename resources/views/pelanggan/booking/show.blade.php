@@ -1,7 +1,7 @@
 <x-guest-layout>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <div class="flex min-h-screen">
-        @include('layouts.pelanggan-sidebar')
+        @include('layouts.customer-navbar')
 
         <div class="flex-1 p-6 bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
             <div class="max-w-3xl mx-auto">

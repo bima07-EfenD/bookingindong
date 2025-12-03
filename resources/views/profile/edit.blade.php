@@ -5,7 +5,7 @@
 @section('content')
 <div class="flex">
     <!-- Sidebar -->
-    @include('layouts.pelanggan-sidebar')
+    @include('layouts.customer-navbar')
 
     <!-- Main Content -->
     <div class="flex-1 p-8 bg-gray-100">

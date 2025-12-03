@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="flex h-screen bg-gray-100">
-        @include('layouts.pelanggan-sidebar')
+        @include('layouts.customer-navbar')
 
         <!-- Main Content -->
         <div class="flex-1 overflow-x-hidden overflow-y-auto">
